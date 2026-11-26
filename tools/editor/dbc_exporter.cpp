@@ -47,7 +47,10 @@ bool DBCExporter::exportAsJson(pipeline::AssetManager* am,
 
     std::ofstream f(outputPath);
     if (!f) return false;
-    f << j.dump(2) << "\n";
+    // The string heuristic above can land mid-string in the string block and
+    // pick up bytes that are not UTF-8; replace them instead of throwing, which
+    // used to abort the editor on every save.
+    f << j.dump(2, ' ', false, nlohmann::json::error_handler_t::replace) << "\n";
 
     LOG_INFO("DBC exported as JSON: ", dbcName, " → ", outputPath,
              " (", dbc->getRecordCount(), " records)");

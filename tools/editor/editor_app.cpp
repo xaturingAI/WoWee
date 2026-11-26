@@ -1274,7 +1274,8 @@ void EditorApp::exportZone(const std::string& outputDir) {
     }
 
     // Export zone-relevant DBCs as JSON (open format replacement for DBC)
-    DBCExporter::exportZoneDBCs(assetManager_.get(), base + "/data");
+    if (exportGameDataTables_)
+        DBCExporter::exportZoneDBCs(assetManager_.get(), base + "/data");
 
     // Export open terrain format alongside ADT
     std::string openBase = base + "/" + loadedMap_ + "_" +

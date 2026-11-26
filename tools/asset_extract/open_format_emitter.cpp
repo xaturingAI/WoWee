@@ -113,7 +113,9 @@ bool emitJsonFromDbc(const std::string& dbcPath, const std::string& jsonPath) {
     fs::create_directories(fs::path(jsonPath).parent_path());
     std::ofstream out(jsonPath);
     if (!out) return false;
-    out << j.dump(2) << "\n";
+    // Same string heuristic as the editor's exporter: it can pick up bytes that
+    // are not UTF-8, so replace them rather than throw.
+    out << j.dump(2, ' ', false, nlohmann::json::error_handler_t::replace) << "\n";
     return true;
 }
 

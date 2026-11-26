@@ -548,6 +548,12 @@ void EditorUI::renderMenuBar(EditorApp& app) {
                     "Next in: %.0fs", app.getAutoSaveTimeRemaining());
                 ImGui::EndMenu();
             }
+            bool copyTables = app.isExportGameDataTables();
+            if (ImGui::MenuItem("Copy Game Data Tables on Save", nullptr, &copyTables))
+                app.setExportGameDataTables(copyTables);
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("Writes AreaTable, Map, CreatureDisplayInfo and other tables\n"
+                                  "from the loaded game data into the zone's data/ folder.");
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("View")) {

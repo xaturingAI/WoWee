@@ -166,6 +166,9 @@ private:
     float autoSaveInterval_ = 300.0f;
     bool autoSaveEnabled_ = true;
     bool autoSavePendingChanges_ = false;
+    // Off by default: copying the source game's data tables into a zone puts
+    // that game's data inside content meant to stand on its own.
+    bool exportGameDataTables_ = false;
     bool showQuitConfirm_ = false;
     ZoneManifest zoneManifest_;
 
@@ -183,6 +186,8 @@ public:
     ZoneManifest& getZoneManifest() { return zoneManifest_; }
     bool isAutoSaveEnabled() const { return autoSaveEnabled_; }
     void setAutoSaveEnabled(bool v) { autoSaveEnabled_ = v; }
+    bool isExportGameDataTables() const { return exportGameDataTables_; }
+    void setExportGameDataTables(bool v) { exportGameDataTables_ = v; }
     float getAutoSaveInterval() const { return autoSaveInterval_; }
     void setAutoSaveInterval(float s) { autoSaveInterval_ = std::clamp(s, 60.0f, 900.0f); }
     float getAutoSaveTimeRemaining() const { return autoSaveInterval_ - autoSaveTimer_; }
